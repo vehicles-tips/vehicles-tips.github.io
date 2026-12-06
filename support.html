@@ -814,6 +814,51 @@ footer .copyright a:hover {
       </div>
 
 
+/* YOUTUBE SHORTS SECTION */
+
+.shorts-section {
+  text-align: center;
+}
+
+.shorts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.short-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #000;
+  border: 1px solid #ffffff1a;
+  box-shadow: 0 6px 16px rgba(0,0,0,.45);
+}
+
+.short-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .shorts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 450px) {
+  .shorts-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    margin: 25px auto;
+  }
+}
+
       <div class="buttons">
 
         <a
