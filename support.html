@@ -1,18 +1,27 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="description" content="Support Vehicles Tips LLC and help us continue sharing automotive repair videos, maintenance tutorials, diagnostic tips, and helpful vehicle information.">
+  <meta name="description" content="Support Vehicles Tips LLC. Help us continue sharing automotive repair videos, maintenance tutorials, diagnostic tips, and vehicle care information.">
 
   <meta name="theme-color" content="#15251e">
 
-  <title>Support Us | Vehicles Tips LLC</title>
+  <title>Support Vehicles Tips LLC | Automotive Tips & Videos</title>
 
   <style>
+    :root {
+      --dark: #15251e;
+      --dark2: #20382b;
+      --green: #18834b;
+      --green2: #00a650;
+      --light: #f4f7f5;
+      --white: #ffffff;
+      --text: #252525;
+      --muted: #c7d8ce;
+      --border: #e3ebe5;
+    }
 
     * {
       box-sizing: border-box;
@@ -20,53 +29,203 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
     body {
       font-family: Arial, Helvetica, sans-serif;
-      background: #f4f7f5;
-      color: #252525;
+      background: var(--light);
+      color: var(--text);
       line-height: 1.7;
     }
 
-    /* HEADER */
+    a {
+      text-decoration: none;
+    }
 
-    header {
-      background: #15251e;
+    /* TOP HEADER */
+
+    .top-header {
+      background: var(--dark);
       color: white;
+      padding: 22px 15px;
       text-align: center;
-      padding: 40px 15px;
     }
 
-    header h1 {
-      font-size: 32px;
-      margin-bottom: 8px;
+    .top-header h1 {
+      font-size: 30px;
+      margin-bottom: 4px;
     }
 
-    header p {
-      color: #c7d8ce;
-      font-size: 15px;
+    .top-header p {
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    /* MAIN CONTENT */
+    .top-header .brand-accent {
+      color: #36c878;
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      background: var(--dark2);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 3px 12px rgba(0,0,0,.15);
+    }
+
+    .nav-container {
+      max-width: 1150px;
+      margin: auto;
+      padding: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 58px;
+    }
+
+    .nav-logo {
+      color: white;
+      font-weight: bold;
+      font-size: 19px;
+    }
+
+    .nav-logo span {
+      color: #36c878;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 5px;
+    }
+
+    .nav-links a,
+    .dropdown-toggle {
+      color: white;
+      display: block;
+      padding: 12px 13px;
+      font-size: 14px;
+      font-weight: bold;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-links a:hover,
+    .dropdown-toggle:hover {
+      color: #36c878;
+    }
+
+    /* DROPDOWN MENU */
+
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 220px;
+      background: var(--dark);
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 7px 18px rgba(0,0,0,.2);
+      list-style: none;
+      overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-menu,
+    .dropdown:focus-within .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .dropdown-menu a:hover {
+      background: var(--green);
+      color: white;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--green);
+      border: none;
+      color: white;
+      padding: 9px 13px;
+      font-size: 21px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: linear-gradient(135deg, #15251e, #284c36);
+      color: white;
+      padding: 65px 20px;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #d4e5d9;
+      font-size: 17px;
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: rgba(255,255,255,.12);
+      padding: 6px 15px;
+      border-radius: 30px;
+      margin-bottom: 15px;
+      font-size: 13px;
+      color: #b8f2cc;
+    }
+
+    /* MAIN CONTAINER */
 
     .container {
-      max-width: 850px;
+      max-width: 1050px;
       margin: 35px auto;
-      padding: 35px 25px;
-      background: white;
-      border-radius: 15px;
-      box-shadow: 0 5px 25px rgba(0,0,0,.06);
+      padding: 0 20px;
     }
 
-    h2 {
-      color: #18834b;
-      margin: 25px 0 15px;
-      font-size: 24px;
+    .section-card {
+      background: white;
+      padding: 35px;
+      margin-bottom: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.05);
+      border: 1px solid var(--border);
+    }
+
+    h2.section-title {
+      color: var(--green);
+      font-size: 26px;
+      margin-bottom: 17px;
     }
 
     h3 {
-      color: #25382d;
-      margin: 25px 0 12px;
+      color: var(--dark2);
       font-size: 19px;
+      margin: 24px 0 12px;
     }
 
     p {
@@ -77,26 +236,26 @@
 
     .buttons {
       display: flex;
-      flex-wrap: wrap;
       justify-content: center;
-      gap: 15px;
-      margin: 30px 0;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 27px 0;
     }
 
     .btn {
       display: inline-block;
-      padding: 14px 25px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
+      padding: 14px 24px;
+      border-radius: 7px;
       color: white;
-      background: #18834b;
+      background: var(--green);
+      font-weight: bold;
       text-align: center;
-      transition: opacity .2s ease;
+      transition: .2s ease;
     }
 
     .btn:hover {
       opacity: .85;
+      transform: translateY(-2px);
     }
 
     .cashapp {
@@ -107,18 +266,30 @@
       background: #d92323;
     }
 
-    .cashapp-name {
-      text-align: center;
-      color: #18834b;
-      font-weight: bold;
-      font-size: 17px;
-      margin-top: -10px;
+    .home-btn {
+      background: #263d30;
     }
 
-    /* YOUTUBE SECTION */
+    .cashapp-name {
+      text-align: center;
+      font-weight: bold;
+      color: var(--green);
+      font-size: 18px;
+    }
+
+    /* SUPPORT HIGHLIGHT */
+
+    .support-highlight {
+      background: #f0f7f2;
+      border-left: 5px solid var(--green);
+      padding: 23px;
+      border-radius: 7px;
+      margin: 22px 0;
+    }
+
+    /* VIDEO SECTION */
 
     .video-section {
-      margin: 45px 0;
       text-align: center;
     }
 
@@ -129,8 +300,9 @@
       height: 0;
       overflow: hidden;
       margin: 15px 0 30px;
-      border-radius: 12px;
-      background: #15251e;
+      border-radius: 10px;
+      background: var(--dark);
+      box-shadow: 0 5px 15px rgba(0,0,0,.12);
     }
 
     .video-container iframe {
@@ -142,57 +314,152 @@
       border: 0;
     }
 
-    /* IMPORTANT INFORMATION */
+    /* NOTICE */
 
     .notice {
       background: #f0f7f2;
-      border-left: 4px solid #18834b;
-      padding: 22px;
-      margin-top: 35px;
-      border-radius: 6px;
+      border-left: 5px solid var(--green);
+      padding: 25px;
+      border-radius: 7px;
     }
 
     .notice h2 {
-      margin-top: 0;
+      margin-bottom: 15px;
+      color: var(--dark);
     }
 
     /* THANK YOU */
 
     .thank-you {
       text-align: center;
-      margin-top: 40px;
+      background: var(--dark);
+      color: white;
+      padding: 40px 25px;
+      border-radius: 12px;
+      margin-bottom: 35px;
+    }
+
+    .thank-you h2 {
+      color: #45d17e;
+      margin-bottom: 15px;
+    }
+
+    .thank-you p {
+      color: var(--muted);
     }
 
     /* FOOTER */
 
     footer {
-      background: #15251e;
-      color: #c7d8ce;
+      background: var(--dark);
+      color: var(--muted);
+      padding: 35px 20px;
       text-align: center;
-      padding: 30px 15px;
+    }
+
+    .footer-logo {
+      color: white;
+      font-size: 23px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .footer-logo span {
+      color: #36c878;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 20px 0;
+    }
+
+    .footer-links a {
+      color: white;
       font-size: 14px;
     }
 
-    footer a {
-      color: white;
-      text-decoration: none;
+    .footer-links a:hover {
+      color: #36c878;
     }
 
-    footer a:hover {
-      text-decoration: underline;
+    .footer-social a {
+      color: #36c878;
+      margin: 0 9px;
+      font-weight: bold;
+    }
+
+    footer .copyright {
+      border-top: 1px solid rgba(255,255,255,.12);
+      padding-top: 20px;
+      margin-top: 20px;
+      font-size: 13px;
     }
 
     /* MOBILE RESPONSIVE */
 
-    @media (max-width: 500px) {
+    @media (max-width: 760px) {
 
-      .container {
-        margin: 15px 10px;
-        padding: 25px 18px;
+      .nav-container {
+        flex-wrap: wrap;
+        padding: 10px 15px;
       }
 
-      header h1 {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding-top: 10px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a,
+      .dropdown-toggle {
+        width: 100%;
+        text-align: left;
+        padding: 12px;
+      }
+
+      .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+        background: #102019;
+      }
+
+      .dropdown:hover .dropdown-menu {
+        display: none;
+      }
+
+      .dropdown.open .dropdown-menu {
+        display: block;
+      }
+
+      .hero {
+        padding: 45px 18px;
+      }
+
+      .hero h2 {
         font-size: 27px;
+      }
+
+      .section-card {
+        padding: 23px 18px;
+      }
+
+      h2.section-title {
+        font-size: 23px;
       }
 
       .buttons {
@@ -203,10 +470,10 @@
         width: 100%;
       }
 
-      h2 {
-        font-size: 22px;
+      .footer-links {
+        flex-direction: column;
+        gap: 12px;
       }
-
     }
 
   </style>
@@ -216,49 +483,207 @@
 
   <!-- WEBSITE HEADER -->
 
-  <header>
+  <header class="top-header">
 
-    <h1>Vehicles Tips</h1>
+    <h1>Vehicles <span class="brand-accent">Tips</span></h1>
 
-    <p>
-      Mobile Mechanic Services | Automotive Tips | Vehicle Care
-    </p>
+    <p>Mobile Mechanic Services | Automotive Repair | Vehicle Care</p>
 
   </header>
 
+
+  <!-- WEBSITE NAVIGATION -->
+
+  <nav class="navbar">
+
+    <div class="nav-container">
+
+      <a href="https://vehicles-tips.com/" class="nav-logo">
+        VEHICLES <span>TIPS</span>
+      </a>
+
+      <button class="menu-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        onclick="toggleMenu()">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+
+        <li>
+          <a href="https://vehicles-tips.com/">Home</a>
+        </li>
+
+        <li class="dropdown" id="servicesDropdown">
+
+          <button class="dropdown-toggle"
+            aria-expanded="false"
+            onclick="toggleDropdown(event)">
+            Services ▼
+          </button>
+
+          <ul class="dropdown-menu">
+
+            <li>
+              <a href="https://vehicles-tips.com/#services">
+                Mobile Auto Repair
+              </a>
+            </li>
+
+            <li>
+              <a href="https://vehicles-tips.com/#services">
+                Brake Repair
+              </a>
+            </li>
+
+            <li>
+              <a href="https://vehicles-tips.com/#services">
+                Engine Diagnostics
+              </a>
+            </li>
+
+            <li>
+              <a href="https://vehicles-tips.com/#services">
+                A/C & Heating
+              </a>
+            </li>
+
+            <li>
+              <a href="https://vehicles-tips.com/#services">
+                Battery & Electrical
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li class="dropdown" id="resourcesDropdown">
+
+          <button class="dropdown-toggle"
+            aria-expanded="false"
+            onclick="toggleDropdown(event)">
+            Resources ▼
+          </button>
+
+          <ul class="dropdown-menu">
+
+            <li>
+              <a href="https://vehicles-tips.com/affiliate.html">
+                Helpful Resources
+              </a>
+            </li>
+
+            <li>
+              <a href="https://vehicles-tips.com/find-auto-parts.html">
+                Find Auto Parts
+              </a>
+            </li>
+
+            <li>
+              <a href="https://vehicles-tips.com/policies.html">
+                Warranty & Policies
+              </a>
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a href="#videos">YouTube Videos</a>
+        </li>
+
+        <li>
+          <a href="#support">Support Us</a>
+        </li>
+
+        <li>
+          <a href="https://vehicles-tips.com/#contact">
+            Contact
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </nav>
+
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <span class="hero-label">VEHICLES TIPS LLC</span>
+
+    <h2>Support Our Automotive Community ❤️</h2>
+
+    <p>
+      Helping vehicle owners through automotive repair videos,
+      maintenance tutorials, diagnostic tips, and helpful
+      vehicle information.
+    </p>
+
+    <div class="buttons">
+
+      <a href="#support" class="btn cashapp">
+        💚 Support Our Work
+      </a>
+
+      <a href="#videos" class="btn youtube">
+        ▶ Watch Our Videos
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- MAIN CONTENT -->
 
   <main class="container">
 
 
     <!-- SUPPORT SECTION -->
 
-    <section>
+    <section class="section-card" id="support">
 
-      <h2>❤️ Support Vehicles Tips</h2>
+      <h2 class="section-title">
+        ❤️ Support Vehicles Tips LLC
+      </h2>
 
       <p>
-        Enjoy our automotive repair videos, maintenance tutorials,
-        diagnostic tips, and helpful vehicle care information?
+        Do you enjoy our automotive repair videos, maintenance
+        tutorials, diagnostic tips, and helpful vehicle care
+        information?
       </p>
 
       <p>
-        If you find our content helpful, consider supporting
-        Vehicles Tips LLC with a completely voluntary contribution.
+        If our content has helped you understand your vehicle
+        or learn something useful about automotive repair,
+        consider supporting Vehicles Tips LLC with a completely
+        voluntary contribution.
       </p>
 
       <p>
         Your support helps us continue creating educational
         automotive videos, sharing repair knowledge, helping
-        vehicle owners, and growing our mobile mechanic business.
+        vehicle owners, and growing our automotive community.
       </p>
 
-      <p>
-        Every contribution is appreciated. Thank you for
-        supporting our work and helping us grow!
-      </p>
+      <div class="support-highlight">
 
+        <h3>Every Contribution Makes a Difference!</h3>
 
-      <!-- SUPPORT BUTTONS -->
+        <p>
+          Whether you leave a small tip, subscribe to our YouTube
+          channel, share our videos, or recommend our website,
+          we sincerely appreciate your support.
+        </p>
+
+      </div>
 
       <div class="buttons">
 
@@ -272,14 +697,13 @@
 
         </a>
 
-
         <a
           href="https://www.youtube.com/@Vehicles-Tips"
           class="btn youtube"
           target="_blank"
           rel="noopener noreferrer">
 
-          📺 Subscribe on YouTube
+          ▶ Subscribe on YouTube
 
         </a>
 
@@ -292,24 +716,24 @@
     </section>
 
 
-    <!-- YOUTUBE VIDEO SECTION -->
+    <!-- VIDEO SECTION -->
 
-    <section class="video-section">
+    <section class="section-card video-section" id="videos">
 
-      <h2>📺 Watch Vehicles Tips on YouTube</h2>
+      <h2 class="section-title">
+        📺 Watch Vehicles Tips on YouTube
+      </h2>
 
       <p>
-        Check out our automotive repair videos, maintenance
-        tutorials, diagnostic tips, and helpful vehicle information.
+        Explore our automotive videos and learn more about
+        vehicle maintenance, repair, troubleshooting, and
+        diagnostic information.
       </p>
 
       <p>
-        Learn more about vehicle maintenance, automotive repairs,
-        and ways to better understand your vehicle.
+        We appreciate every view, like, comment, and subscription!
       </p>
 
-
-      <!-- FIRST YOUTUBE VIDEO -->
 
       <h3>Automotive Video #1</h3>
 
@@ -327,8 +751,6 @@
       </div>
 
 
-      <!-- SECOND YOUTUBE VIDEO -->
-
       <h3>Automotive Video #2</h3>
 
       <div class="video-container">
@@ -344,8 +766,6 @@
 
       </div>
 
-
-      <!-- YOUTUBE SUBSCRIBE BUTTON -->
 
       <div class="buttons">
 
@@ -366,51 +786,76 @@
 
     <!-- IMPORTANT INFORMATION -->
 
-    <section class="notice">
+    <section class="section-card">
 
-      <h2>Important Information</h2>
+      <div class="notice">
 
-      <p>
-        All tips and contributions are completely voluntary.
-        They are not required to receive automotive services,
-        inspections, diagnostics, estimates, repairs, or appointments.
-      </p>
+        <h2>Important Information About Contributions</h2>
 
-      <p>
-        Contributions support Vehicles Tips LLC's business
-        activities and automotive educational content.
-        They are not payments for repair labor, vehicle parts,
-        service deposits, or any specific automotive service.
-      </p>
+        <p>
+          All tips and contributions are completely voluntary.
+          They are not required to receive automotive services,
+          inspections, diagnostics, estimates, repairs, or appointments.
+        </p>
 
-      <p>
-        Vehicles Tips LLC is a privately owned business and
-        is not a registered charitable organization.
-        Contributions are not represented as tax-deductible
-        charitable donations.
-      </p>
+        <p>
+          Contributions support Vehicles Tips LLC's business
+          activities and automotive educational content.
+          They are not payments for repair labor, vehicle parts,
+          service deposits, or any specific automotive service.
+        </p>
+
+        <p>
+          Vehicles Tips LLC is a privately owned business and
+          is not a registered charitable organization.
+          Contributions are not represented as tax-deductible
+          charitable donations.
+        </p>
+
+      </div>
 
     </section>
 
 
-    <!-- THANK YOU SECTION -->
+    <!-- THANK YOU -->
 
     <section class="thank-you">
 
-      <h2>Thank You for Your Support! ❤️</h2>
+      <h2>Thank You for Supporting Vehicles Tips! ❤️</h2>
 
       <p>
-        Whether you watch our videos, share our content,
-        recommend our business, or leave a voluntary tip,
-        we sincerely appreciate your support.
+        Your support helps us continue sharing automotive
+        knowledge and helpful information with vehicle owners.
       </p>
 
       <p>
-        Thank you for being part of the Vehicles Tips community!
+        Thank you for watching our videos, sharing our content,
+        supporting our work, and being part of our community!
       </p>
+
+      <div class="buttons">
+
+        <a
+          href="https://vehicles-tips.com/"
+          class="btn home-btn">
+
+          🏠 Return to Main Website
+
+        </a>
+
+        <a
+          href="https://www.youtube.com/@Vehicles-Tips"
+          class="btn youtube"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          ▶ Visit Our YouTube Channel
+
+        </a>
+
+      </div>
 
     </section>
-
 
   </main>
 
@@ -419,22 +864,115 @@
 
   <footer>
 
-    <p>
-      © 2026 Vehicles Tips LLC. All Rights Reserved.
-    </p>
+    <div class="footer-logo">
+      Vehicles <span>Tips</span> LLC
+    </div>
 
     <p>
+      Mobile Mechanic Services | Automotive Repair |
+      Vehicle Maintenance Tips
+    </p>
+
+    <div class="footer-links">
+
+      <a href="https://vehicles-tips.com/">Home</a>
+
+      <a href="https://vehicles-tips.com/affiliate.html">
+        Resources
+      </a>
+
+      <a href="https://vehicles-tips.com/find-auto-parts.html">
+        Find Auto Parts
+      </a>
+
+      <a href="https://vehicles-tips.com/policies.html">
+        Policies
+      </a>
+
+      <a href="#videos">YouTube Videos</a>
+
+      <a href="#support">Support Us</a>
+
+      <a href="https://vehicles-tips.com/#contact">
+        Contact
+      </a>
+
+    </div>
+
+    <div class="footer-social">
+
       <a
         href="https://www.youtube.com/@Vehicles-Tips"
         target="_blank"
         rel="noopener noreferrer">
+        YouTube
+      </a>
 
-        Visit Our YouTube Channel
+    </div>
 
+    <p class="copyright">
+      © 2026 Vehicles Tips LLC. All Rights Reserved.
+      <br>
+      Official Website:
+      <a href="https://vehicles-tips.com/" style="color:white;">
+        www.vehicles-tips.com
       </a>
     </p>
 
   </footer>
+
+
+  <!-- NAVIGATION JAVASCRIPT -->
+
+  <script>
+
+    function toggleMenu() {
+
+      const menu = document.getElementById("navLinks");
+      const button = document.querySelector(".menu-toggle");
+
+      menu.classList.toggle("active");
+
+      button.setAttribute(
+        "aria-expanded",
+        menu.classList.contains("active")
+      );
+
+    }
+
+
+    function toggleDropdown(event) {
+
+      event.stopPropagation();
+
+      const dropdown = event.currentTarget.parentElement;
+      const isOpen = dropdown.classList.toggle("open");
+
+      event.currentTarget.setAttribute(
+        "aria-expanded",
+        isOpen
+      );
+
+    }
+
+
+    // Close mobile navigation after selecting a link
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        document.getElementById("navLinks")
+          .classList.remove("active");
+
+        document.querySelector(".menu-toggle")
+          .setAttribute("aria-expanded", "false");
+
+      });
+
+    });
+
+  </script>
 
 </body>
 </html>
